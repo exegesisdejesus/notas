@@ -1,0 +1,35 @@
+{
+  "name": "notas",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "App de notas local-first con etiquetas automáticas (YAKE), enlaces inteligentes (TF-IDF), grafo de conocimiento y más.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.8.0",
+    "@codemirror/lang-markdown": "^6.5.3",
+    "@codemirror/language": "^6.10.8",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.5.2",
+    "@codemirror/view": "^6.36.1",
+    "@lezer/highlight": "^1.2.1",
+    "dompurify": "^3.2.4",
+    "flexsearch": "^0.8.1",
+    "graphology": "^0.26.0",
+    "graphology-communities-louvain": "^2.0.1",
+    "marked": "^15.0.12",
+    "sigma": "^3.0.3"
+  },
+  "devDependencies": {
+    "jsdom": "^26.0.0",
+    "vite": "^6.0.11",
+    "vitest": "^3.0.5"
+  }
+}
