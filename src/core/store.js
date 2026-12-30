@@ -41,6 +41,33 @@ export function wordCount(text) {
   return m ? m.length : 0
 }
 
+/**
+ * Título automático (§6.1): la primera línea con texto del cuerpo se convierte
+ * en el nombre de la nota al autoguardar. Limpia marcas Markdown (encabezados,
+ * listas, citas, énfasis) y resuelve enlaces [[wiki]], con límite de longitud.
+ * Devuelve '' si el cuerpo no tiene texto (así se conserva el título actual).
+ */
+export function titleFromBody(body, { max = 120 } = {}) {
+  const line = String(body || '')
+    .split(/\r?\n/)
+    .find((l) => l.trim().length > 0)
+  if (line == null) return ''
+  return (
+    line
+      .replace(/^\s{0,3}#{1,6}\s+/, '') // encabezados
+      .replace(/^\s{0,3}>\s?/, '') // cita
+      .replace(/^\s{0,3}[-*+]\s+/, '') // lista
+      .replace(/^\s{0,3}\d+[.)]\s+/, '') // lista numerada
+      .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '$2') // [[destino|alias]]
+      .replace(/\[\[([^\]]+)\]\]/g, '$1') // [[destino]]
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') // [texto](url)
+      .replace(/[*_`~]+/g, '') // énfasis y código
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, max)
+  )
+}
+
 function stringList(v, max) {
   return Array.isArray(v) ? [...new Set(v.map(String).filter(Boolean))].slice(0, max) : []
 }
@@ -166,7 +193,7 @@ export class NoteStore {
         title: n.title,
         category: n.category,
         snippet: n.body
-          .replace(/[#>*_`[\]()>|-]/g, ' ')
+          .replace(/[#>*_`\[\]()>|-]/g, ' ')
           .replace(/\s+/g, ' ')
           .trim()
           .slice(0, 130),
