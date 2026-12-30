@@ -16,13 +16,24 @@ Construida con **Vite + JavaScript vanilla** (sin frameworks) según la especifi
 | 6 | **Búsqueda** | **FlexSearch** full-text, insensible a mayúsculas/acentos, con fragmentos y resaltado `<mark>` |
 | 7 | **Estadísticas** | Totales, palabras, etiquetas más usadas, notas más conectadas y actividad de 14 días |
 | 8 | **Lectura en voz alta** | TTS con la API `SpeechSynthesis`: voz y velocidad configurables, pausa/reanudar y lectura por frases |
-| 9 | **Exportar** | Nota → **HTML independiente** descargable y **PDF** (diálogo de imprimir); respaldo/importación JSON de todas las notas |
+| 9 | **Exportar** | Nota → **HTML independiente** descargable y **PDF** (diálogo de imprimir); respaldo/importación JSON de todas las notas. Opción **«Mantener modo oscuro»**: HTML y PDF salen con fondo carbón muy oscuro y texto gris carbón jerarquizado — el mismo tono, solo cambia la intensidad: h1 el más intenso bajando hasta h6, y el párrafo conserva el mismo gris en todo el texto |
 | 10 | **Plantillas** | Vacía, diario de viaje, receta, carta, salud/medicamentos y reunión |
 | 11 | **Traducción ES⇄EN** | Traductor ligero integrado (ver nota abajo) |
 | 12 | **Ajustes** | Tema claro/oscuro/automático, tamaño de letra, voz TTS, velocidad, respaldo y borrado seguro |
 | — | **Seguridad** | Todo el Markdown pasa por `marked` + **DOMPurify**; los fragmentos de búsqueda se escapan antes de resaltarse |
 
 Se cargan 4 notas de ejemplo (viaje, receta, carta, pastillas) para que el grafo, las relaciones y las etiquetas se vean desde el primer arranque. Bórralas cuando quieras.
+
+## Mantener modo oscuro al exportar 🌑
+
+En el menú **Exportar ▾** hay una casilla **«Mantener modo oscuro»** (también en Ajustes → Exportar). Al activarla, el HTML descargado y el PDF salen con el tema **Carbón**:
+
+- **Fondo carbón muy oscuro** (#101214) en toda la página, también en el PDF impreso.
+- **Texto gris carbón jerarquizado**: todos los niveles usan el MISMO tono frío de gris, cambiando solo la intensidad — h1 el más intenso, bajando hasta h6.
+- **El párrafo conserva el mismo gris** (#9aa2ad) durante todo el texto, de principio a fin.
+- Para el PDF se usa `print-color-adjust: exact`, pero si tu navegador no pinta el fondo, activa **«Gráficos de fondo»** en el diálogo de imprimir.
+
+La casilla se recuerda entre sesiones, y la plantilla **Carbón** también puede elegirse a mano como plantilla fija para HTML o PDF en Ajustes → Exportar.
 
 ## Ejecutar
 
