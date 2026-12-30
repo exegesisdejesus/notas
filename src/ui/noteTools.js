@@ -1,5 +1,5 @@
 // Herramientas de la nota abierta: lectura en voz alta (TTS, §6.7),
-// panel temporal de traducción (§6.8) y exportación con plantillas (§6.9–§6.11).
+// panel temporal de traducción (§6.8) y exportación con plantillas (§6.9–6.11).
 
 import { openTranslatePanel } from './translatePanel.js'
 import { downloadHtml, printPdf, downloadMarkdown } from './export.js'
