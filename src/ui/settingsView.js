@@ -125,6 +125,12 @@ export function openSettings({
         <details>
           <summary>Editor</summary>
           ${toggleRow('Autoguardado mientras escribo', settings.autosave, 'autosave')}
+          ${toggleRow(
+            'Título desde la primera línea',
+            settings.title_from_first_line,
+            'title_from_first_line',
+            'Al autoguardar, la primera línea con texto pasa a ser el nombre de la nota; el campo de título se vuelve automático.'
+          )}
           ${toggleRow('Abrir la última nota al arrancar', settings.open_last_note, 'open_last_note')}
           ${toggleRow('Procesar en segundo plano', settings.pipeline_background, 'pipeline_background', 'Etiquetas, relaciones y grafo se recalculan sin bloquear la escritura.')}
         </details>
@@ -136,6 +142,12 @@ export function openSettings({
             settings.export_keep_dark,
             'export_keep_dark',
             'HTML y PDF salen con fondo carbón muy oscuro y texto gris jerarquizado (h1 el más intenso, bajando hasta h6; el párrafo conserva el mismo gris en todo el texto).'
+          )}
+          ${toggleRow(
+            'Autoguardar también en la carpeta vinculada',
+            settings.autosave_to_folder,
+            'autosave_to_folder',
+            'Cada guardado escribe la nota como .md en la carpeta elegida con el botón «Carpeta» (Chrome, Edge u Opera).'
           )}
           <div class="field">
             <label for="set-tpl-html">Plantilla para HTML</label>
