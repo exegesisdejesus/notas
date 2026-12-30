@@ -193,7 +193,7 @@ export class NoteStore {
         title: n.title,
         category: n.category,
         snippet: n.body
-          .replace(/[#>*_`\[\]()>|-]/g, ' ')
+          .replace(/[#>*_`[\]()>|-]/g, ' ')
           .replace(/\s+/g, ' ')
           .trim()
           .slice(0, 130),
